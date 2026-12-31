@@ -1,0 +1,11 @@
+{
+  "name": "bmw-m4-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BMW M4 Competition landing page with an interactive Three.js 3D showroom.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}

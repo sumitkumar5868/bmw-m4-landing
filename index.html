@@ -1,0 +1,598 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMW M4 Competition — Born on the Track</title>
+  <meta name="description" content="Explore the BMW M4 Competition in an interactive 3D showroom. 510 hp, 0–100 km/h in 3.5 seconds, and a design built around the driver.">
+  <meta name="theme-color" content="#05070a">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/m4-coupe.jpg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/intro.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div class="intro-veil"><canvas class="intro-veil__canvas"></canvas><div class="intro-veil__text"><span class="intro-veil__tag">BMW M4 COMPETITION</span><h1>BORN ON THE TRACK.<br/>BUILT TO DOMINATE THE ROAD.</h1><p class="intro-veil__sub">A premium 3D digital showroom</p></div></div>
+  <div id="scroll-progress" aria-hidden="true"><span id="scroll-progress__bar"></span></div>
+  <a class="skip-link" href="#showroom">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true"></div>
+  <div id="top"></div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="BMW — back to top">
+      <svg class="roundel" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="31" fill="#090b0f" stroke="#c9ced6" stroke-width="1.4"/>
+        <path d="M32 11a21 21 0 0 1 21 21H32z" fill="#f4f6f8"/>
+        <path d="M32 53a21 21 0 0 1-21-21h21z" fill="#f4f6f8"/>
+        <path d="M32 11a21 21 0 0 0-21 21h21z" fill="#2d8fe0"/>
+        <path d="M32 53a21 21 0 0 0 21-21H32z" fill="#2d8fe0"/>
+        <circle cx="32" cy="32" r="21" fill="none" stroke="#c9ced6" stroke-width="1.2"/>
+        <path id="roundelArcTop" d="M8 32a24 24 0 0 1 48 0" fill="none"/>
+        <text fill="#dfe3e8" font-family="Arial, Helvetica, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.6">
+          <textPath href="#roundelArcTop" startOffset="50%" text-anchor="middle">BMW</textPath>
+        </text>
+      </svg>
+      <span class="brand-name">BMW</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="#showroom">3D Showroom</a>
+      <a href="#performance">Performance</a>
+      <a href="#design">Design</a>
+      <a href="#range">The Range</a>
+      <a href="#test-drive">Test Drive</a>
+    </nav>
+
+    <a class="nav-cta" href="#showroom">Configure <span class="nav-cta__long">in 3D</span> <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <!-- ============================== HERO / 3D SHOWROOM ============================== -->
+    <section class="hero" id="showroom" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow--blue" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--red" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <p class="eyebrow" data-reveal style="--reveal-delay: 60ms">
+          <span class="m-stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+          BMW M4 Competition
+        </p>
+        <h1 id="hero-title" data-reveal style="--reveal-delay: 140ms">
+          <span>Born on the <em>track.</em></span>
+          <span>Built to dominate the road.</span>
+        </h1>
+        <p class="hero-lede" data-reveal style="--reveal-delay: 220ms">
+          A 510-horsepower twin-turbo straight-six, a motorsport-bred chassis, and a silhouette that refuses to blend in. Spin it, study it, make it yours.
+        </p>
+
+        <div class="hero-actions" data-reveal style="--reveal-delay: 300ms">
+          <a class="btn btn-primary" href="#performance">
+            Explore performance <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a class="btn btn-ghost" href="#design">
+            See the design <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <dl class="hero-stats" data-reveal style="--reveal-delay: 380ms" aria-label="M4 Competition key figures">
+          <div>
+            <dt>0–100 km/h</dt>
+            <dd><span data-count="3.5" data-decimals="1">3.5</span><small>s</small></dd>
+          </div>
+          <div>
+            <dt>Max output</dt>
+            <dd><span data-count="510">510</span><small>hp</small></dd>
+          </div>
+          <div>
+            <dt>Top speed</dt>
+            <dd><span data-count="290">290</span><small>km/h</small></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-stage" id="showroom-stage">
+        <canvas id="car-canvas" tabindex="0" role="img" aria-label="Interactive 3D model of a blue BMW M4 Competition. Drag left or right to rotate the car. Use the arrow keys to rotate it from the keyboard."></canvas>
+
+        <div class="stage-loader" id="stage-loader" aria-hidden="true">
+          <span class="loader-ring"></span>
+          <span>Preparing the showroom</span>
+        </div>
+
+        <div class="webgl-fallback" id="webgl-fallback" hidden>
+          <p class="eyebrow">BMW M4 Competition</p>
+          <h2>The 3D showroom could not load on this device.</h2>
+          <p>Reload the page or open it in a browser with WebGL enabled to spin the car.</p>
+          <a class="btn btn-primary" href="#performance">Explore performance</a>
+        </div>
+
+        <div class="drag-hint" id="drag-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M6 21v-4h4"/>
+          </svg>
+          <span>Drag to rotate</span>
+        </div>
+
+        <div class="stage-tools" id="stage-tools" role="group" aria-label="Showroom controls">
+          <div class="stage-tools__row">
+            <button class="tool-btn" id="lights-toggle" type="button" aria-pressed="true" title="Turn headlights off">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v2"/><path d="M5.6 6.6L7 8"/><path d="M18.4 6.6L17 8"/><path d="M3 13h2"/><path d="M19 13h2"/><path d="M7 11.5a5 5 0 0 1 10 0c0 2-1.4 3.2-2.6 3.7H9.6C8.4 14.7 7 13.5 7 11.5Z"/><path d="M9.5 19h5"/>
+              </svg>
+              <span>Lights</span>
+            </button>
+            <button class="tool-btn" id="engine-toggle" type="button" title="Start the engine">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.4"/><path d="M4 19h16"/>
+              </svg>
+              <span id="engine-label">Start engine</span>
+            </button>
+            <button class="tool-btn" id="sound-toggle" type="button" aria-pressed="false" title="Turn showroom sound on">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/>
+              </svg>
+              <span id="sound-label">Sound off</span>
+            </button>
+          </div>
+          <div class="engine-readout" id="engine-readout" hidden aria-hidden="true">
+            <span class="engine-readout__label">Engine</span>
+            <div class="engine-readout__track"><i id="engine-rpm-fill"></i></div>
+            <span class="engine-readout__rpm" id="engine-rpm-value">900 rpm</span>
+          </div>
+        </div>
+
+        <div class="camera-presets" id="camera-presets" role="group" aria-label="Camera views">
+          <button class="cam-btn is-active" type="button" data-cam="threeQuarter" aria-pressed="true" title="Three-quarter view">3/4</button>
+          <button class="cam-btn" type="button" data-cam="front" aria-pressed="false" title="Front view">Front</button>
+          <button class="cam-btn" type="button" data-cam="rear" aria-pressed="false" title="Rear view">Rear</button>
+          <button class="cam-btn" type="button" data-cam="side" aria-pressed="false" title="Side profile">Side</button>
+          <button class="cam-btn" type="button" data-cam="top" aria-pressed="false" title="Top view">Top</button>
+          <button class="cam-btn" type="button" data-cam="interior" aria-pressed="false" title="Interior view">Interior</button>
+          <span class="cam-divider" aria-hidden="true"></span>
+          <button class="cam-btn cam-btn--icon" id="zoom-in" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+          <button class="cam-btn cam-btn--icon" id="zoom-out" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+          <button class="cam-btn cam-btn--icon" id="fullscreen-toggle" type="button" title="Fullscreen showroom" aria-label="Fullscreen showroom"> ( ) </button>
+        </div>
+
+        <div class="config-panel" id="config-panel" aria-label="Vehicle configuration">
+          <div class="config-panel__row">
+            <span class="panel-label">Calipers</span>
+            <div class="caliper-swatches" id="caliper-swatches" role="radiogroup" aria-label="Brake caliper colour">
+              <button class="caliper-swatch is-active" type="button" data-caliper="red" aria-checked="true" aria-label="Red calipers" title="Red" style="--caliper:#d01420"></button>
+              <button class="caliper-swatch" type="button" data-caliper="blue" aria-checked="false" aria-label="Blue calipers" title="Blue" style="--caliper:#1d4ed8"></button>
+              <button class="caliper-swatch" type="button" data-caliper="black" aria-checked="false" aria-label="Black calipers" title="Black" style="--caliper:#1a1a1a"></button>
+            </div>
+          </div>
+          <div class="config-panel__row">
+            <span class="panel-label">Carbon package</span>
+            <button class="carbon-toggle" id="carbon-toggle" type="button" aria-pressed="true">Carbon on</button>
+          </div>
+          <div class="config-panel__summary" id="config-summary">
+            <span class="panel-label">Configuration</span>
+            <strong id="config-summary-text">Portimao Blue · Red calipers · Carbon</strong>
+          </div>
+        </div>
+
+        <div class="paint-panel" id="paint-panel" aria-label="3D paint configurator">
+          <div class="paint-panel__head">
+            <div>
+              <span class="panel-label">Finish</span>
+              <strong id="paint-name" aria-live="polite">Portimao Blue</strong>
+            </div>
+            <button class="auto-toggle" id="auto-toggle" type="button" aria-pressed="true" title="Toggle automatic 360° rotation">
+              <svg class="auto-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M6 21v-4h4"/>
+              </svg>
+              <span>360°</span>
+              <span class="sr-only">Auto rotate</span>
+            </button>
+          </div>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Choose a paint finish"></div>
+        </div>
+
+        <p class="stage-caption" aria-hidden="true">M4 Competition · Interactive 3D showroom</p>
+      </div>
+    </section>
+
+    <!-- ============================== SPEC STRIP ============================== -->
+    <section class="spec-strip" aria-label="Key performance figures">
+      <div class="container spec-strip__inner">
+        <div class="spec" data-reveal>
+          <span class="spec__value"><span data-count="3.5" data-decimals="1">3.5</span><small>s</small></span>
+          <span class="spec__label">0–100 km/h</span>
+          <span class="spec__sub">With M xDrive launch control</span>
+        </div>
+        <div class="spec" data-reveal style="--reveal-delay: 80ms">
+          <span class="spec__value"><span data-count="510">510</span><small>hp</small></span>
+          <span class="spec__label">Max output</span>
+          <span class="spec__sub">At 6,250 rpm</span>
+        </div>
+        <div class="spec" data-reveal style="--reveal-delay: 160ms">
+          <span class="spec__value"><span data-count="650">650</span><small>Nm</small></span>
+          <span class="spec__label">Peak torque</span>
+          <span class="spec__sub">From 2,750 to 5,500 rpm</span>
+        </div>
+        <div class="spec" data-reveal style="--reveal-delay: 240ms">
+          <span class="spec__value"><span data-count="290">290</span><small>km/h</small></span>
+          <span class="spec__label">Top speed</span>
+          <span class="spec__sub">With M Driver's Package</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PERFORMANCE ============================== -->
+    <section class="section performance" id="performance" aria-labelledby="performance-title">
+      <div class="container performance__grid">
+        <div class="performance__visual" data-reveal>
+          <figure class="media-frame media-frame--tall">
+            <img src="assets/m4-coupe.jpg" alt="Grey BMW M4 Coupé parked on an open road at sunset" width="1200" height="1500" loading="lazy">
+          </figure>
+          <div class="floating-card">
+            <span class="floating-card__label">S58 Twin-Turbo</span>
+            <strong>3.0-litre inline-six</strong>
+            <span class="floating-card__meta">510 hp · 650 Nm</span>
+          </div>
+        </div>
+
+        <div class="performance__copy">
+          <p class="eyebrow" data-reveal>01 — Performance</p>
+          <h2 id="performance-title" data-reveal>A straight-six with <em>no manners.</em></h2>
+          <p class="section-lede" data-reveal>
+            Two turbochargers, three radiators and a redline that begs to be chased. The S58 engine delivers its power in one long, relentless surge — and the chassis is ready for every bit of it.
+          </p>
+
+          <div class="feature-list" data-reveal>
+            <div class="feature">
+              <span class="feature__num" aria-hidden="true">01</span>
+              <div>
+                <h3>M xDrive with 2WD mode</h3>
+                <p>Rear-biased all-wheel drive puts the power down cleanly. Switch to pure rear-wheel drive when the road opens up.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="feature__num" aria-hidden="true">02</span>
+              <div>
+                <h3>8-speed M Steptronic</h3>
+                <p>Three shift programs and a Drivelogic selector. Crisp changes in milliseconds, or a smooth glide through town.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="feature__num" aria-hidden="true">03</span>
+              <div>
+                <h3>M Compound brakes</h3>
+                <p>Large ventilated discs and blue or red calipers. Optional M Carbon ceramic brakes cut weight further.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="feature__num" aria-hidden="true">04</span>
+              <div>
+                <h3>M Driver's Package</h3>
+                <p>Raises the top speed to 290 km/h and includes a dedicated BMW M driving experience.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="perf-lab" data-reveal aria-label="Performance laboratory">
+            <div class="perf-lab__bar">
+              <span class="perf-lab__label">Horsepower</span>
+              <div class="perf-lab__track"><i style="--w: 85%"></i></div>
+              <span class="perf-lab__value">510 hp</span>
+            </div>
+            <div class="perf-lab__bar">
+              <span class="perf-lab__label">Torque</span>
+              <div class="perf-lab__track"><i style="--w: 92%"></i></div>
+              <span class="perf-lab__value">650 Nm</span>
+            </div>
+            <div class="perf-lab__bar">
+              <span class="perf-lab__label">0–100 km/h</span>
+              <div class="perf-lab__track"><i style="--w: 35%"></i></div>
+              <span class="perf-lab__value">3.5 s</span>
+            </div>
+            <div class="perf-lab__bar">
+              <span class="perf-lab__label">Top speed</span>
+              <div class="perf-lab__track"><i style="--w: 96%"></i></div>
+              <span class="perf-lab__value">290 km/h</span>
+            </div>
+          </div>
+
+          <a class="text-link" href="#showroom" data-reveal>See it from every angle <span aria-hidden="true">↻</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== DESIGN ============================== -->
+    <section class="section design" id="design" aria-labelledby="design-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>02 — Design</p>
+            <h2 id="design-title" data-reveal>Built around <em>the driver.</em></h2>
+          </div>
+          <p class="section-lede section-lede--right" data-reveal>
+            Every surface, screen and stitch has one job: to make you feel part of the machine. Slide in, switch on, and the outside world fades away.
+          </p>
+        </div>
+
+        <div class="design__grid">
+          <figure class="design__hero" data-reveal>
+            <img src="assets/interior-cockpit.jpg" alt="BMW M4 cockpit with Kyalami Orange and black Merino leather seats, carbon trim and the driver's display" width="1920" height="1440" loading="lazy">
+            <div class="hotspot-layer" aria-hidden="false">
+              <button class="hotspot" type="button" style="left:32%;top:46%" data-hotspot="curved-display" aria-label="BMW Curved Display">+</button>
+              <button class="hotspot" type="button" style="left:62%;top:58%" data-hotspot="carbon-seats" aria-label="M Carbon bucket seats">+</button>
+              <button class="hotspot" type="button" style="left:48%;top:26%" data-hotspot="carbon-roof" aria-label="M Carbon roof">+</button>
+            </div>
+            <div class="hotspot-info" id="hotspot-info" role="status" aria-live="polite">Select a hotspot to learn more.</div>
+            <figcaption class="image-tag"><span>01</span> Driver-focused cockpit</figcaption>
+          </figure>
+
+          <div class="design__side">
+            <figure class="design__small" data-reveal style="--reveal-delay: 100ms">
+              <img src="assets/interior-seats.jpg" alt="Close view of the M Carbon bucket seat with orange Merino leather" width="1920" height="1440" loading="lazy">
+            </figure>
+            <div class="design-note" data-reveal style="--reveal-delay: 180ms">
+              <p class="eyebrow">M Carbon bucket seats</p>
+              <h3>Held in place. <em>Dialled in.</em></h3>
+              <p>Deep bolsters, illuminated M logos and a driving position set low between the axles. Long drives feel shorter. Short drives feel longer.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="design-pillars">
+          <article class="pillar" data-reveal>
+            <span class="pillar__num">01 / Cockpit</span>
+            <h3>BMW Curved Display</h3>
+            <p>Instrument cluster and control display sit behind one continuous glass surface, angled toward the driver.</p>
+          </article>
+          <article class="pillar" data-reveal style="--reveal-delay: 90ms">
+            <span class="pillar__num">02 / Weight</span>
+            <h3>M Carbon roof</h3>
+            <p>A carbon-fibre-reinforced plastic roof lowers the centre of gravity and sharpens every change of direction.</p>
+          </article>
+          <article class="pillar" data-reveal style="--reveal-delay: 180ms">
+            <span class="pillar__num">03 / Control</span>
+            <h3>M Drive modes</h3>
+            <p>Set engine, chassis, steering and brakes independently, then store two complete setups on the steering wheel.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== RANGE ============================== -->
+    <section class="section range" id="range" aria-labelledby="range-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>03 — The Range</p>
+            <h2 id="range-title" data-reveal>Two characters. <em>One obsession.</em></h2>
+          </div>
+          <p class="section-lede section-lede--right" data-reveal>
+            A precise coupé for the circuit. A four-door heavyweight for the continent. Both are built by BMW M to do one thing: go faster than feels reasonable.
+          </p>
+        </div>
+
+        <div class="range-grid">
+          <article class="model-card" data-reveal>
+            <div class="model-card__media">
+              <img src="assets/m4-render.jpg" alt="Blue BMW M4 Competition 3D model in a dark showroom" width="1440" height="900" loading="lazy" onerror="this.onerror=null;this.src='assets/m4-coupe.jpg';">
+              <span class="model-card__tag">Coupé · 3D model</span>
+            </div>
+            <div class="model-card__body">
+              <div class="model-card__title">
+                <span class="model-card__kicker">Precision instrument</span>
+                <h3>BMW M4 Competition</h3>
+              </div>
+              <dl class="model-specs">
+                <div><dt>Power</dt><dd>510 <small>hp</small></dd></div>
+                <div><dt>0–100 km/h</dt><dd>3.5 <small>s</small></dd></div>
+                <div><dt>Top speed</dt><dd>290 <small>km/h</small></dd></div>
+              </dl>
+              <a class="btn btn-outline" href="#showroom">Configure in 3D <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="model-card" data-reveal style="--reveal-delay: 120ms">
+            <div class="model-card__media">
+              <img src="assets/m5-sedan.jpg" alt="White BMW M5 Competition driving on a city road" width="1400" height="933" loading="lazy">
+              <span class="model-card__tag">Sedan</span>
+            </div>
+            <div class="model-card__body">
+              <div class="model-card__title">
+                <span class="model-card__kicker">Four-door heavyweight</span>
+                <h3>BMW M5 Competition</h3>
+              </div>
+              <dl class="model-specs">
+                <div><dt>Power</dt><dd>625 <small>hp</small></dd></div>
+                <div><dt>0–100 km/h</dt><dd>3.3 <small>s</small></dd></div>
+                <div><dt>Top speed</dt><dd>305 <small>km/h</small></dd></div>
+              </dl>
+              <a class="btn btn-outline" href="https://www.bmw-m.com/" target="_blank" rel="noopener noreferrer">Explore BMW M <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TEST DRIVE ============================== -->
+    <section class="section test-drive" id="test-drive" aria-labelledby="test-drive-title">
+      <div class="container test-drive__grid">
+        <div class="test-drive__copy">
+          <p class="eyebrow" data-reveal><span class="m-stripes" aria-hidden="true"><i></i><i></i><i></i></span>04 — Test drive</p>
+          <h2 id="test-drive-title" data-reveal>Drive it. <em>Then decide.</em></h2>
+          <p class="section-lede" data-reveal>Choose a model and a date that suits you. Then leave your details to request a test drive.</p>
+          <ol class="test-drive__steps" data-reveal>
+            <li><span aria-hidden="true">01</span><div><strong>Pick your M</strong><p>M4 Competition Coupé or M5 Competition Sedan.</p></div></li>
+            <li><span aria-hidden="true">02</span><div><strong>Choose a day</strong><p>Tell us the date you would like to drive.</p></div></li>
+            <li><span aria-hidden="true">03</span><div><strong>Send the request</strong><p>Your details are saved on this site's server.</p></div></li>
+          </ol>
+          <p class="test-drive__note" data-reveal>This is a concept page. Your request is not sent to BMW or a dealer, and it does not create a real booking.</p>
+        </div>
+
+        <div class="test-drive__card" data-reveal style="--reveal-delay: 120ms">
+          <form class="td-form" id="test-drive-form" novalidate>
+            <div class="td-form__head">
+              <span class="panel-label">Test-drive request</span>
+              <h3>Your details</h3>
+            </div>
+
+            <div class="field">
+              <label for="td-name">Full name</label>
+              <input id="td-name" name="name" type="text" autocomplete="name" placeholder="Alex Morgan" maxlength="80" required aria-describedby="td-name-error">
+              <p class="field__error" id="td-name-error" role="alert"></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="td-email">Email</label>
+                <input id="td-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="alex@example.com" maxlength="254" required aria-describedby="td-email-error">
+                <p class="field__error" id="td-email-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="td-phone">Phone</label>
+                <input id="td-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+49 170 1234567" maxlength="24" required aria-describedby="td-phone-error">
+                <p class="field__error" id="td-phone-error" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="td-country">Country</label>
+                <input id="td-country" name="country" type="text" autocomplete="country-name" placeholder="Germany" maxlength="60" required aria-describedby="td-country-error">
+                <p class="field__error" id="td-country-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="td-city">City</label>
+                <input id="td-city" name="city" type="text" autocomplete="address-level2" placeholder="Munich" maxlength="60" required aria-describedby="td-city-error">
+                <p class="field__error" id="td-city-error" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="td-model">Model</label>
+                <div class="select-wrap">
+                  <select id="td-model" name="model" required aria-describedby="td-model-error">
+                    <option value="BMW M4 Competition">BMW M4 Competition</option>
+                    <option value="BMW M5 Competition">BMW M5 Competition</option>
+                  </select>
+                </div>
+                <p class="field__error" id="td-model-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="td-dealership">Preferred dealership</label>
+                <div class="select-wrap">
+                  <select id="td-dealership" name="dealership" required aria-describedby="td-dealership-error">
+                    <option value="BMW M Munich">BMW M Munich</option>
+                    <option value="BMW M Berlin">BMW M Berlin</option>
+                    <option value="BMW M London">BMW M London</option>
+                    <option value="BMW M New York">BMW M New York</option>
+                  </select>
+                </div>
+                <p class="field__error" id="td-dealership-error" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="td-date">Preferred date</label>
+              <input id="td-date" name="date" type="date" required aria-describedby="td-date-error">
+              <p class="field__error" id="td-date-error" role="alert"></p>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="td-company">Company</label>
+              <input id="td-company" name="company" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="td-form__actions">
+              <button class="btn btn-primary td-submit" id="td-submit" type="submit">
+                <span class="td-submit__label">Send test-drive request</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+              <p class="td-form__privacy">Stored on this site only. Not shared with BMW.</p>
+            </div>
+
+            <p class="form-alert" id="td-alert" role="alert" hidden></p>
+          </form>
+
+          <div class="td-success" id="td-success" hidden>
+            <span class="td-success__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.3 4.3L19 7"/></svg>
+            </span>
+            <p class="eyebrow">Request saved</p>
+            <h3 id="td-success-title" tabindex="-1">Thank you.</h3>
+            <p class="td-success__text" id="td-success-text"></p>
+            <dl class="td-success__summary">
+              <div><dt>Model</dt><dd id="td-summary-model"></dd></div>
+              <div><dt>Preferred date</dt><dd id="td-summary-date"></dd></div>
+            </dl>
+            <p class="td-success__note">This is a concept page. Your request is saved on this site's server and is not sent to BMW or a dealer. It does not create a real booking.</p>
+            <button class="btn btn-outline" id="td-reset" type="button">Make another request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CTA ============================== -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__panel" data-reveal>
+          <span class="cta__mark" aria-hidden="true">M</span>
+          <div class="cta__content">
+            <span class="m-stripes m-stripes--center" aria-hidden="true"><i></i><i></i><i></i></span>
+            <p class="eyebrow">Your turn</p>
+            <h2 id="cta-title">The road is waiting. <em>Take the wheel.</em></h2>
+            <p class="cta__lede">Pick a finish, spin the car through 360°, and see your M4 Competition from every angle.</p>
+            <a class="btn btn-primary btn-large" href="#showroom">Build your M4 in 3D <span class="btn-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <a class="brand" href="#top" aria-label="BMW — back to top">
+          <svg class="roundel" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="31" fill="#090b0f" stroke="#c9ced6" stroke-width="1.4"/>
+            <path d="M32 11a21 21 0 0 1 21 21H32z" fill="#f4f6f8"/>
+            <path d="M32 53a21 21 0 0 1-21-21h21z" fill="#f4f6f8"/>
+            <path d="M32 11a21 21 0 0 0-21 21h21z" fill="#2d8fe0"/>
+            <path d="M32 53a21 21 0 0 0 21-21H32z" fill="#2d8fe0"/>
+            <circle cx="32" cy="32" r="21" fill="none" stroke="#c9ced6" stroke-width="1.2"/>
+            <path id="roundelArcFoot" d="M8 32a24 24 0 0 1 48 0" fill="none"/>
+            <text fill="#dfe3e8" font-family="Arial, Helvetica, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.6">
+              <textPath href="#roundelArcFoot" startOffset="50%" text-anchor="middle">BMW</textPath>
+            </text>
+          </svg>
+          <span class="brand-name">BMW</span>
+        </a>
+        <p class="footer__tag">Born on the track. Built for the road.</p>
+        <nav class="footer__nav" aria-label="Footer">
+          <a href="#showroom">3D Showroom</a>
+          <a href="#performance">Performance</a>
+          <a href="#design">Design</a>
+          <a href="#range">The Range</a>
+          <a href="#test-drive">Test Drive</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>
+          Independent design concept. Not affiliated with, sponsored by or endorsed by BMW AG. Specifications refer to the BMW M4 Competition xDrive Coupé with M Driver's Package and are shown for illustration. Photography is illustrative. The 3D car is an independent artist model, not an official BMW asset. The test-drive form is a concept demo: requests are stored on this site's server and do not create a booking with BMW.
+        </p>
+        <p class="footer__credits">
+          Photos: <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a>. Interior photos: Damian B Oh, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:BMW_G82_M4_Competition_Extended_Merino_Leather_Kyalami_Orange_Black_(13).jpg" target="_blank" rel="noopener noreferrer">cockpit</a>, <a href="https://commons.wikimedia.org/wiki/File:BMW_G82_M4_Competition_Extended_Merino_Leather_Kyalami_Orange_Black_(10).jpg" target="_blank" rel="noopener noreferrer">seats</a>). 3D model: <a href="https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b" target="_blank" rel="noopener noreferrer">“BMW M4 Competition M Package”</a> by SRT Performance, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>; modified for this page (materials, lighting, paint finishes, rear wing removed). Built with Three.js.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Cinematic hero opening + GSAP/Lenis scroll animations
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Loading veil: covers the page until the 3D car is ready, then lifts away
+   -------------------------------------------------------------------------- */
+
+.intro-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background:
+    radial-gradient(ellipse 40% 45% at 50% 52%, rgba(31, 79, 174, 0.34), transparent 70%),
+    #05070a;
+  color: var(--muted);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.05s ease, visibility 1.05s ease;
+}
+
+.intro-veil::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 52% 52% at 50% 50%, transparent 34%, rgba(5, 7, 10, 0.9) 100%);
+  pointer-events: none;
+}
+
+.intro-veil.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-veil__mark {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+}
+
+.intro-veil__mark .roundel {
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 26px rgba(125, 192, 242, 0.28));
+}
+
+.intro-veil__ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 1.1s linear infinite;
+}
+
+.intro-veil__label {
+  margin: 0;
+  color: rgba(242, 240, 235, 0.72);
+  font-family: var(--font-cond);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.intro-veil__bar {
+  position: relative;
+  width: 168px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.intro-veil__bar i {
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  animation: intro-sweep 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes intro-sweep {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(340%); }
+}
+
+/* --------------------------------------------------------------------------
+   Hero reveal: lines rise out of place, and the showroom stage lifts in
+   -------------------------------------------------------------------------- */
+
+.hero .hero-copy > * {
+  opacity: 1;
+}
+
+.hero-copy .hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.hero-copy .hero-line > span {
+  display: inline-block;
+  transform: translateY(115%);
+  will-change: transform;
+}
+
+.hero.is-playing .hero-copy .hero-line > span {
+  animation: hero-line-rise 1.15s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.hero.is-playing .hero-copy > .eyebrow {
+  animation: hero-fade-up 0.9s 0.15s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.hero.is-playing .hero-copy > .hero-lede {
+  animation: hero-fade-up 1s 0.42s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.hero.is-playing .hero-copy > .hero-actions {
+  animation: hero-fade-up 1s 0.58s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.hero.is-playing .hero-copy > .hero-stats {
+  animation: hero-fade-up 1s 0.74s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.hero.is-playing .hero-stage {
+  animation: hero-stage-in 1.9s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero.is-playing .spec-strip {
+  animation: hero-fade-up 1.1s 1.1s both;
+}
+
+@keyframes hero-line-rise {
+  from { transform: translateY(115%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-stage-in {
+  from { opacity: 0; transform: scale(1.07) translateY(26px); filter: blur(14px); }
+  to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+/* Scroll progress bar under the fixed header */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 110;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--blue-deep), var(--blue) 55%, var(--red));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll-linked effects
+   -------------------------------------------------------------------------- */
+
+[data-parallax] {
+  will-change: transform;
+}
+
+[data-stagger] > * {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+[data-stagger].is-visible > * {
+  animation: stagger-in 0.9s var(--ease) forwards;
+}
+
+[data-stagger].is-visible > *:nth-child(1) { animation-delay: 0ms; }
+[data-stagger].is-visible > *:nth-child(2) { animation-delay: 80ms; }
+[data-stagger].is-visible > *:nth-child(3) { animation-delay: 160ms; }
+[data-stagger].is-visible > *:nth-child(4) { animation-delay: 240ms; }
+[data-stagger].is-visible > *:nth-child(5) { animation-delay: 320ms; }
+[data-stagger].is-visible > *:nth-child(6) { animation-delay: 400ms; }
+[data-stagger].is-visible > *:nth-child(7) { animation-delay: 480ms; }
+[data-stagger].is-visible > *:nth-child(8) { animation-delay: 560ms; }
+
+@keyframes stagger-in {
+  to { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion: skip the curtain, keep content visible
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.is-playing .hero-copy .hero-line > span,
+  .hero.is-playing .hero-copy > *,
+  .hero.is-playing .hero-stage,
+  .hero.is-playing .spec-strip,
+  .hero.is-playing .hero .spec-strip {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .hero .hero-line > span {
+    transform: none;
+  }
+
+  [data-stagger] > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .intro-veil {
+    display: none;
+  }
+}
